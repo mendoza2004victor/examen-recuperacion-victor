@@ -1,0 +1,25 @@
+version: "3.8"
+
+services:
+  sitio-estudiante:
+    image: victor75men/victor-mendoza-0904-22-11336:v1
+    container_name: sitio-estudiante
+    ports:
+      - "8095:80"
+    restart: unless-stopped
+    networks:
+      - red-stack
+
+  cloudflared:
+    image: cloudflare/cloudflared:latest
+    container_name: tunel-sitio-estudiante
+    command: tunnel --url http://sitio-estudiante:80
+    restart: unless-stopped
+    depends_on:
+      - sitio-estudiante
+    networks:
+      - red-stack
+
+networks:
+  red-stack:
+    driver: bridge
